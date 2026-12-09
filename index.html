@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PyXelNova — créations artistiques ASCII, GIF animés, vidéos et scripts Python personnalisés.">
+  <title>PyXelNova — L'art rencontre le code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#111;--muted:#707070;--line:#e7e7e7;--paper:#fff;--soft:#f7f7f7;--max:1080px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;letter-spacing:-1.4px;font-size:23px}.brand span{font-weight:400}
+    nav{display:flex;gap:26px;font-size:13px;color:#444}nav a:hover,.text-link:hover{opacity:.55}
+    .hero{padding:105px 0 86px;text-align:center;border-bottom:1px solid var(--line)}
+    .eyebrow,.kicker{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:2px;font-size:11px;color:var(--muted)}
+    h1{font-size:clamp(48px,9vw,88px);line-height:.98;letter-spacing:-6px;margin:22px 0 18px;font-weight:800}
+    .hero p{max-width:570px;margin:0 auto;color:#555;font-size:17px}
+    .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid var(--ink);font-size:13px;font-weight:700;transition:.2s}
+    .btn.dark{background:var(--ink);color:#fff}.btn:hover{transform:translateY(-2px)}
+    .ascii-art{font:12px/1.15 "DM Mono",monospace;white-space:pre;display:inline-block;text-align:left;color:#333;margin-top:48px}
+    section{padding:78px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+    h2{font-size:clamp(30px,5vw,46px);letter-spacing:-2px;line-height:1.1;margin:8px 0 0}
+    .section-note{font-size:13px;color:var(--muted);max-width:300px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{border:1px solid var(--line);padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+    .card-top{display:flex;justify-content:space-between;gap:15px}.number{font:12px "DM Mono",monospace;color:#999}
+    .card h3{font-size:21px;letter-spacing:-.7px;margin:12px 0 5px}.card p{font-size:13px;color:var(--muted);margin:0;max-width:390px}
+    .price-list{margin-top:24px;border-top:1px solid var(--line)}
+    .price-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .price-row strong{font-family:"DM Mono",monospace;white-space:nowrap}
+    .code-preview{font:12px/1.5 "DM Mono",monospace;background:var(--soft);padding:15px;margin-top:18px;white-space:pre-wrap;color:#333}
+    .options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .option{border:1px solid var(--line);padding:16px;font-size:13px}.option b{display:block;font-size:20px;margin-bottom:5px}
+    .custom{background:var(--ink);color:#fff;padding:42px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+    .custom p{color:#c8c8c8;font-size:14px}.custom .btn{background:#fff;color:#111;border-color:#fff}
+    .custom h2{margin-top:10px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .step{border-top:1px solid var(--ink);padding-top:15px}.step .number{font-size:12px}.step h3{font-size:16px;margin:12px 0 5px}.step p{font-size:13px;color:var(--muted);margin:0}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.contact-grid p{color:var(--muted);font-size:14px}
+    form{display:grid;gap:12px}input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;background:#fff;font:13px Manrope,Arial;color:#111;border-radius:0}
+    textarea{min-height:115px;resize:vertical}label{font-size:12px;font-weight:700}
+    .field{display:grid;gap:6px}.fine{font-size:11px;color:var(--muted)}
+    footer{padding:28px 0;display:flex;justify-content:space-between;gap:15px;font-size:12px;color:var(--muted)}
+    @media(max-width:700px){nav{gap:12px;font-size:11px}.topbar{height:62px}.hero{padding:75px 0 60px}h1{letter-spacing:-3px}.grid,.contact-grid,.custom{grid-template-columns:1fr}.options,.steps{grid-template-columns:1fr}.section-head{display:block}.section-note{margin-top:12px}.custom{padding:28px}.ascii-art{font-size:10px}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#">PyXel<span>Nova</span>.</a>
+    <nav aria-label="Navigation principale">
+      <a href="#boutique">Boutique</a><a href="#personnalisation">Sur mesure</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Créations ASCII & solutions Python</div>
+        <h1>L'art rencontre<br>le code.</h1>
+        <p>Des créations en caractères, des animations et des scripts Python — imaginés pour donner forme à vos idées.</p>
+        <div class="hero-actions">
+          <a class="btn dark" href="#boutique">Découvrir les offres</a>
+          <a class="btn" href="#contact">Passer une commande</a>
+        </div>
+        <div class="ascii-art" aria-label="Illustration ASCII">
+       .  *       .       +
+          /\             .
+         /  \      .   *
+        /____\
+          ||       .        .
+      .   ||   +       .       
+        </div>
+      </div>
+    </section>
+
+    <section id="boutique">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">01 / Le catalogue</div><h2>Choisissez votre création.</h2></div>
+          <p class="section-note">Des formats simples ou personnalisés. Les prix affichés sont indicatifs.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <div class="card-top"><span class="number">01 — IMAGE</span><span class="number">ASCII ART</span></div>
+              <h3>Images ASCII</h3><p>Des images composées de caractères, pensées pour votre écran ou votre projet.</p>
+            </div>
+            <div class="price-list">
+              <div class="price-row"><span>Image simple</span><strong>1 €</strong></div>
+              <div class="price-row"><span>Image personnalisée</span><strong>2 €</strong></div>
+              <div class="price-row"><span>Collection de 5 images</span><strong>4 €</strong></div>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top"><span class="number">02 — ANIMATION</span><span class="number">GIF</span></div>
+              <h3>GIF ASCII animés</h3><p>Des créations animées en caractères, avec un mouvement fluide et un style unique.</p>
+              <div class="code-preview">[ frame 01 ]  ( •_• )<br>[ frame 02 ]  ( •o• )<br>[ frame 03 ]  ( •_• )</div>
+            </div>
+            <div class="price-list">
+              <div class="price-row"><span>GIF simple</span><strong>2 €</strong></div>
+              <div class="price-row"><span>GIF personnalisé</span><strong>3 €</strong></div>
+              <div class="price-row"><span>Animation complexe</span><strong>4 €</strong></div>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top"><span class="number">03 — VIDÉO</span><span class="number">MOTION</span></div>
+              <h3>Vidéos ASCII</h3><p>Des séquences vidéo transformées en art ASCII pour un rendu original.</p>
+            </div>
+            <div class="price-list">
+              <div class="price-row"><span>Vidéo courte</span><strong>3 €</strong></div>
+              <div class="price-row"><span>Vidéo personnalisée</span><strong>4 €</strong></div>
+              <div class="price-row"><span>Animation longue ou complexe</span><strong>5 €</strong></div>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top"><span class="number">04 — DÉVELOPPEMENT</span><span class="number">PYTHON .PY</span></div>
+              <h3>Code Python</h3><p>Des scripts pour générer, modifier ou animer des créations ASCII.</p>
+              <div class="code-preview">def creation_ascii():<br>    print("PyXelNova")<br><br>creation_ascii()</div>
+            </div>
+            <div class="price-list">
+              <div class="price-row"><span>Code source simple</span><strong>2 €</strong></div>
+              <div class="price-row"><span>Code source complet</span><strong>3 €</strong></div>
+              <div class="price-row"><span>Code personnalisable</span><strong>4 €</strong></div>
+              <div class="price-row"><span>Projet sur mesure</span><strong>5 €</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="personnalisation">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">02 / À votre façon</div><h2>Chaque détail compte.</h2></div>
+          <p class="section-note">Précisez vos envies lors de la commande. Certaines demandes peuvent modifier le tarif.</p>
+        </div>
+        <div class="options">
+          <div class="option"><b> T </b>Modification de la taille des caractères</div>
+          <div class="option"><b> # </b>Choix des symboles ASCII</div>
+          <div class="option"><b> ◷ </b>Vitesse de l'animation</div>
+          <div class="option"><b> ▣ </b>Choix de la résolution</div>
+          <div class="option"><b> ◉ </b>Couleurs si le format le permet</div>
+          <div class="option"><b> { } </b>Explication du fonctionnement du code</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap custom">
+        <div><div class="kicker" style="color:#aaa">03 / Création personnalisée</div><h2>Une idée en tête ?</h2><p>Décris ce que tu imagines : un visuel, une animation, une vidéo ou un script Python. Nous verrons ensemble ce qui est réalisable et son prix.</p></div>
+        <div><a class="btn" href="#contact">Décrire mon projet</a></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">04 / Le processus</div><h2>Simple. Clair. Créatif.</h2></div></div>
+        <div class="steps">
+          <div class="step"><span class="number">ÉTAPE 01</span><h3>Vous choisissez</h3><p>Sélectionnez une offre ou expliquez votre idée.</p></div>
+          <div class="step"><span class="number">ÉTAPE 02</span><h3>Nous échangeons</h3><p>Les détails, le format et le tarif sont confirmés avant la création.</p></div>
+          <div class="step"><span class="number">ÉTAPE 03</span><h3>Votre création</h3><p>La création est préparée puis livrée selon ce qui a été convenu.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="kicker">05 / Contact & commandes</div>
+          <h2>Parlons de votre projet.</h2>
+          <p>Remplissez le formulaire : votre application e-mail s'ouvrira avec un message prérempli. Pensez à remplacer l'adresse de contact dans le fichier avant publication.</p>
+          <p class="fine">E-mail à configurer : <strong>VOTRE-EMAIL@EXEMPLE.COM</strong></p>
+        </div>
+        <form id="orderForm">
+          <div class="field"><label for="name">Votre prénom ou pseudo</label><input id="name" name="name" required placeholder="Ex. Alex"></div>
+          <div class="field"><label for="type">Type de création</label><select id="type" name="type"><option>Image ASCII</option><option>GIF ASCII animé</option><option>Vidéo ASCII</option><option>Code Python (.py)</option><option>Projet personnalisé</option></select></div>
+          <div class="field"><label for="budget">Budget indicatif</label><select id="budget" name="budget"><option>Selon le catalogue</option><option>1 à 2 €</option><option>3 à 5 €</option><option>À discuter</option></select></div>
+          <div class="field"><label for="details">Décrivez votre idée</label><textarea id="details" name="details" required placeholder="Style, taille, animation, options souhaitées..."></textarea></div>
+          <button class="btn dark" type="submit">Préparer ma demande</button>
+          <div class="fine" id="formMessage">Aucun paiement n'est effectué sur ce site.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> PyXelNova. Tous droits réservés.</span>
+    <span>Là où l'art rencontre le code.</span>
+  </footer>
+
+  <script>
+    // Remplace cette adresse par ton adresse e-mail professionnelle.
+    const CONTACT_EMAIL = "VOTRE-EMAIL@EXEMPLE.COM";
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (CONTACT_EMAIL.includes("EXEMPLE.COM")) {
+        document.getElementById("formMessage").textContent = "Le formulaire sera actif après configuration de ton adresse e-mail dans le fichier index.html.";
+        return;
+      }
+      const d = new FormData(this);
+      const subject = encodeURIComponent("Commande PyXelNova — " + d.get("type"));
+      const body = encodeURIComponent(
+        "Bonjour PyXelNova,\n\nPrénom / pseudo : " + d.get("name") +
+        "\nType : " + d.get("type") +
+        "\nBudget : " + d.get("budget") +
+        "\n\nMon idée :\n" + d.get("details") + "\n\nMerci !"
+      );
+      window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
